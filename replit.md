@@ -1,6 +1,6 @@
-# [Project name]
+# SwipeCash
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+SwipeCash is a premium, conversion-focused landing page for transparent credit-card-to-bank transfer and financial support services across India.
 
 ## Run & Operate
 
@@ -22,23 +22,27 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/swipecash/src/App.tsx` — single-page marketing experience, quote flow, navigation, services, process, testimonials, FAQs, and contact CTA.
+- `artifacts/swipecash/src/index.css` — SwipeCash visual system, responsive layout, animations, and typography.
+- `artifacts/swipecash/.replit-artifact/artifact.toml` — artifact routing and web workflow configuration.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The first version is frontend-only: quote requests use a validated local form state until a real lead destination is connected.
+- The page is intentionally organized around ad conversion: one primary quote CTA, trust language, transparent process, FAQs, and repeated contact paths.
+- Messaging avoids unverifiable certification claims and explicitly warns visitors never to share OTPs or card PINs.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+SwipeCash helps customers understand available financial services quickly, request a clear quote, and find reassurance through process transparency, customer stories, and FAQ answers.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- The user wants a higher-quality competitor-inspired website with strong UI/UX, a good service process, and a plan suitable for running ads.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Build commands for the web artifact require workflow-provided `PORT` and `BASE_PATH`; the managed workflow is the source of truth for preview runs.
 
 ## Pointers
 
