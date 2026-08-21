@@ -31,18 +31,18 @@ import {
 type Icon = ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
 
 const services: { title: string; description: string; icon: Icon; tag: string; color: string }[] = [
-  { title: 'Credit card to cash', description: 'Turn available card limit into usable funds with a quote you see first.', icon: CreditCard, tag: 'Most requested', color: 'sun' },
-  { title: 'Bank transfer', description: 'A clear route from card to your bank account, handled by a real person.', icon: Landmark, tag: 'Quick handling', color: 'teal' },
-  { title: 'Bill payments', description: 'Keep essentials moving when a due date cannot wait for payday.', icon: ReceiptText, tag: 'Practical help', color: 'coral' },
-  { title: 'Card swiping', description: 'On-ground support across AP and Telangana for eligible card needs.', icon: Banknote, tag: 'Local support', color: 'blue' },
-  { title: 'CIBIL guidance', description: 'Understand the next sensible step for your credit profile — without shortcuts.', icon: BarChart3, tag: 'Straight answers', color: 'lavender' },
-  { title: 'Insurance support', description: 'Compare everyday protection options with guidance that is easy to follow.', icon: ShieldCheck, tag: 'Explore options', color: 'mint' },
+  { title: 'Credit card to bank transfer', description: 'Move from available card limit to your bank account with a clear quote first — just 1.45%.', icon: CreditCard, tag: 'Just 1.45%', color: 'sun' },
+  { title: 'Personal loan', description: 'Explore practical personal-loan options with guidance from application to approval.', icon: Banknote, tag: 'Flexible options', color: 'teal' },
+  { title: 'Home & mortgage loan', description: 'Get help comparing home finance and mortgage options for your next move.', icon: Landmark, tag: 'Plan ahead', color: 'coral' },
+  { title: 'Business loan', description: 'Find funding options designed to help your business manage its next stage.', icon: BarChart3, tag: 'Business support', color: 'blue' },
+  { title: 'Car & vehicle loan', description: 'Explore vehicle finance options with a simpler, more human application journey.', icon: Network, tag: 'Move forward', color: 'lavender' },
+  { title: 'Education loan', description: 'Understand education funding options for the course and future you are planning.', icon: FileCheck2, tag: 'Invest in growth', color: 'mint' },
 ];
 
 const faqs = [
   { question: 'How does the quote work?', answer: 'Tell us the service and amount you are considering. We share the applicable fee and the amount you can expect before you decide. There are no surprise add-ons after you accept the quote.' },
   { question: 'How quickly will someone get back to me?', answer: 'During support hours, a team member usually responds within a few minutes. Requests outside those hours are picked up the next morning. Timing can vary by service and verification needs.' },
-  { question: 'Which locations do you support?', answer: 'SwipeCash is built for customers in Andhra Pradesh and Telangana, with support available across India for selected services. Share your city in the request and we will confirm availability.' },
+  { question: 'Which locations do you support?', answer: 'Infinity Digital Connect supports customers across India, with focused service coverage in Andhra Pradesh and Telangana. Share your city in the request and we will confirm availability.' },
   { question: 'Is my information kept confidential?', answer: 'We only ask for the details needed to understand your request. Never share your card PIN, CVV, OTP or full card number with anyone. Our team will never ask for them.' },
   { question: 'Do I have to accept a quote?', answer: 'No. A quote is simply a clear starting point. You can ask questions, compare your options and walk away if it does not work for you.' },
 ];
@@ -81,12 +81,12 @@ function BrandMark() {
   return (
     <a href="#top" className="flex items-center gap-2.5" data-testid="link-brand">
       <span className="relative grid h-10 w-10 place-items-center rounded-[13px] bg-accent text-primary shadow-[4px_4px_0_hsl(var(--primary))]">
-        <span className="font-mono-brand text-[19px] font-medium tracking-[-0.14em]">SC</span>
+        <span className="font-mono-brand text-[17px] font-medium tracking-[-0.12em]">∞IDC</span>
         <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-background bg-[#ef735b]" />
       </span>
       <span className="leading-none">
-        <span className="block text-[18px] font-extrabold tracking-[-0.05em] text-primary">Swipe<span className="text-[#079c93]">Cash</span></span>
-        <span className="mt-1 block font-mono-brand text-[8px] uppercase tracking-[.18em] text-muted-foreground">clear money moves</span>
+        <span className="block text-[16px] font-extrabold tracking-[-0.05em] text-primary">Infinity <span className="text-[#079c93]">Digital</span></span>
+        <span className="mt-1 block font-mono-brand text-[8px] uppercase tracking-[.13em] text-muted-foreground">connect · clear choices</span>
       </span>
     </a>
   );
@@ -188,8 +188,8 @@ function App() {
   useReveal();
 
   useEffect(() => {
-    document.title = 'SwipeCash — Clear quotes. Quick handling. Human support.';
-    const description = 'SwipeCash helps customers across AP and Telangana explore transparent credit-card-to-cash, bank transfer, bill payment and financial support services.';
+    document.title = 'Infinity Digital Connect — Credit card transfer at 1.45%';
+    const description = 'Infinity Digital Connect helps customers across India explore credit-card-to-bank transfers at 1.45% alongside personal, home, business, mortgage, car and education loan options.';
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement('meta');
@@ -217,11 +217,11 @@ function App() {
           <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
             <a href="#services" className="nav-link" data-testid="link-nav-services">Services</a>
             <a href="#how-it-works" className="nav-link" data-testid="link-nav-process">How it works</a>
-            <a href="#trust" className="nav-link" data-testid="link-nav-trust">Why SwipeCash</a>
+            <a href="#trust" className="nav-link" data-testid="link-nav-trust">Why Infinity</a>
             <a href="#faq" className="nav-link" data-testid="link-nav-faq">FAQ</a>
           </nav>
           <div className="hidden items-center gap-3 md:flex">
-            <a href="tel:+919100220044" className="hidden items-center gap-2 text-xs font-bold text-primary lg:flex" data-testid="link-call-header"><Phone size={15} className="text-[#079c93]" /> 9100 220 044</a>
+            <a href="#quote" className="hidden items-center gap-2 text-xs font-bold text-primary lg:flex" data-testid="link-call-header"><Phone size={15} className="text-[#079c93]" /> Talk to an expert</a>
             <PrimaryButton href="#quote" testId="link-header-quote">Get a quote</PrimaryButton>
           </div>
           <button type="button" onClick={() => setMobileOpen(!mobileOpen)} className="grid h-11 w-11 place-items-center rounded-xl border border-[#ccd8d4] text-primary md:hidden" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">
@@ -231,7 +231,7 @@ function App() {
         {mobileOpen && (
           <nav className="section-shell border-t border-[#d9e0db] py-4 md:hidden" aria-label="Mobile navigation">
             <div className="grid gap-1">
-              {[['Services', '#services'], ['How it works', '#how-it-works'], ['Why SwipeCash', '#trust'], ['FAQ', '#faq']].map(([label, href]) => (
+              {[['Services', '#services'], ['How it works', '#how-it-works'], ['Why Infinity', '#trust'], ['FAQ', '#faq']].map(([label, href]) => (
                 <a key={href} href={href} onClick={closeMobile} className="flex min-h-12 items-center justify-between rounded-xl px-3 text-sm font-bold text-primary hover:bg-[#e7efea]" data-testid={`link-mobile-${label.toLowerCase().replaceAll(' ', '-')}`}>{label}<ArrowRight size={16} className="text-[#079c93]" /></a>
               ))}
               <a href="#quote" onClick={closeMobile} className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-accent text-sm font-extrabold text-primary" data-testid="link-mobile-quote">Get a clear quote</a>
@@ -247,10 +247,10 @@ function App() {
           <div className="reveal">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#3f7280] bg-[#12465a] px-3 py-2 font-mono-brand text-[10px] uppercase tracking-[.16em] text-[#f4c454]"><Sparkles size={13} /> A better way to ask for help</div>
             <h1 className="max-w-[650px] text-[clamp(3.1rem,7vw,6.2rem)] font-extrabold leading-[.94] tracking-[-.075em]">Money moves,<br /><span className="text-[#f4c454]">made clear.</span></h1>
-            <p className="mt-7 max-w-[530px] text-[17px] leading-7 text-[#bad2d0] sm:text-[19px]">A trusted, human-first way to explore card-to-bank transfers and everyday financial services — with the quote in front of you.</p>
+            <p className="mt-7 max-w-[560px] text-[17px] leading-7 text-[#bad2d0] sm:text-[19px]">Credit card to bank transfer at <strong className="text-[#f4c454]">just 1.45%</strong>, plus human guidance for personal, home, business, mortgage, car and education loans.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <PrimaryButton href="#quote" testId="link-hero-quote">See your options</PrimaryButton>
-              <a href="https://wa.me/919100220044" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#4e7d86] px-5 text-[13px] font-bold text-[#f8f1df] transition hover:border-[#f4c454] hover:text-[#f4c454]" data-testid="link-hero-whatsapp"><MessageCircle size={17} /> Chat with support</a>
+              <a href="#quote" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#4e7d86] px-5 text-[13px] font-bold text-[#f8f1df] transition hover:border-[#f4c454] hover:text-[#f4c454]" data-testid="link-hero-whatsapp"><MessageCircle size={17} /> Talk to an expert</a>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[11px] font-semibold text-[#b7d5d2]">
               <span className="flex items-center gap-2"><BadgeCheck size={15} className="text-[#55c5ad]" /> Clear fees upfront</span>
@@ -316,9 +316,9 @@ function App() {
       <section id="trust" className="scroll-mt-20 bg-[#d9eee9] py-20 sm:py-28">
         <div className="section-shell grid items-center gap-14 lg:grid-cols-[.9fr_1.1fr]">
           <div className="reveal">
-            <p className="eyebrow text-[#087e79]">Why people come back</p>
+            <p className="eyebrow text-[#087e79]">Why people choose Infinity</p>
             <h2 className="mt-4 max-w-[500px] text-[clamp(2.6rem,5vw,4.6rem)] font-extrabold leading-[.95] tracking-[-.07em] text-primary">Trust is a<br /><span className="text-[#087e79]">feeling of control.</span></h2>
-            <p className="mt-6 max-w-[460px] text-[15px] leading-7 text-[#4e696d]">Financial urgency can make everything feel rushed. SwipeCash slows the important part down: what you are paying, what happens next and who you can reach.</p>
+            <p className="mt-6 max-w-[460px] text-[15px] leading-7 text-[#4e696d]">Financial decisions can make everything feel rushed. Infinity Digital Connect slows the important part down: what you are paying, what happens next and who you can reach.</p>
             <a href="#faq" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-primary underline decoration-[#f0b63d] decoration-2 underline-offset-4" data-testid="link-trust-faq">Read the questions people ask <ArrowRight size={16} /></a>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -374,7 +374,7 @@ function App() {
 
       <section id="faq" className="scroll-mt-20 bg-background py-20 sm:py-28">
         <div className="section-shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
-          <div className="reveal"><p className="eyebrow">The small print, made human</p><h2 className="mt-4 max-w-[420px] text-[clamp(2.5rem,5vw,4.3rem)] font-extrabold leading-[.96] tracking-[-.065em] text-primary">Good questions<br /><span className="text-[#079c93]">deserve real answers.</span></h2><p className="mt-6 max-w-[340px] text-sm leading-6 text-muted-foreground">Still unsure? That is exactly what our support team is for.</p><a href="tel:+919100220044" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-primary" data-testid="link-faq-call"><Phone size={16} className="text-[#079c93]" /> Talk to a specialist</a></div>
+          <div className="reveal"><p className="eyebrow">The small print, made human</p><h2 className="mt-4 max-w-[420px] text-[clamp(2.5rem,5vw,4.3rem)] font-extrabold leading-[.96] tracking-[-.065em] text-primary">Good questions<br /><span className="text-[#079c93]">deserve real answers.</span></h2><p className="mt-6 max-w-[340px] text-sm leading-6 text-muted-foreground">Still unsure? That is exactly what our support team is for.</p><a href="#quote" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-primary" data-testid="link-faq-call"><Phone size={16} className="text-[#079c93]" /> Talk to a specialist</a></div>
           <div className="reveal reveal-delay-1 divide-y divide-[#d5dfda] border-y border-[#d5dfda]">
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
@@ -402,11 +402,11 @@ function App() {
       <footer className="bg-background pb-8 pt-14">
         <div className="section-shell">
           <div className="grid gap-10 border-b border-[#d5dfda] pb-12 md:grid-cols-[1.2fr_.8fr_.8fr]">
-            <div><BrandMark /><p className="mt-5 max-w-[270px] text-sm leading-6 text-muted-foreground">A clearer way to explore everyday financial services in India.</p></div>
-            <div><p className="footer-label">Explore</p><div className="mt-4 grid gap-3 text-sm font-semibold text-primary"><a href="#services" data-testid="link-footer-services">Services</a><a href="#how-it-works" data-testid="link-footer-process">How it works</a><a href="#trust" data-testid="link-footer-trust">Why SwipeCash</a><a href="#faq" data-testid="link-footer-faq">FAQ</a></div></div>
-            <div><p className="footer-label">Reach us</p><div className="mt-4 grid gap-3 text-sm font-semibold text-primary"><a href="tel:+919100220044" className="flex items-center gap-2" data-testid="link-footer-phone"><Phone size={15} className="text-[#079c93]" /> 9100 220 044</a><a href="https://wa.me/919100220044" className="flex items-center gap-2" data-testid="link-footer-whatsapp"><MessageCircle size={15} className="text-[#079c93]" /> WhatsApp support</a><span className="flex items-center gap-2 text-muted-foreground"><Clock3 size={15} /> Mon–Sat · 9am–8pm</span></div></div>
+            <div><BrandMark /><p className="mt-5 max-w-[300px] text-sm leading-6 text-muted-foreground">Infinity Digital Connect — credit card transfer and loan guidance with clear choices.</p></div>
+            <div><p className="footer-label">Explore</p><div className="mt-4 grid gap-3 text-sm font-semibold text-primary"><a href="#services" data-testid="link-footer-services">Services</a><a href="#how-it-works" data-testid="link-footer-process">How it works</a><a href="#trust" data-testid="link-footer-trust">Why Infinity</a><a href="#faq" data-testid="link-footer-faq">FAQ</a></div></div>
+            <div><p className="footer-label">Reach us</p><div className="mt-4 grid gap-3 text-sm font-semibold text-primary"><a href="#quote" className="flex items-center gap-2" data-testid="link-footer-phone"><Phone size={15} className="text-[#079c93]" /> Request a callback</a><a href="#quote" className="flex items-center gap-2" data-testid="link-footer-whatsapp"><MessageCircle size={15} className="text-[#079c93]" /> Start a quote</a><span className="flex items-center gap-2 text-muted-foreground"><Clock3 size={15} /> Mon–Sat · 9am–8pm</span></div></div>
           </div>
-          <div className="flex flex-col justify-between gap-4 pt-7 text-[11px] text-muted-foreground sm:flex-row"><span>© 2024 SwipeCash. Built for clearer conversations.</span><span>Never share your OTP, CVV or card PIN.</span></div>
+          <div className="flex flex-col justify-between gap-4 pt-7 text-[11px] text-muted-foreground sm:flex-row"><span>© 2026 Infinity Digital Connect. Built for clearer conversations.</span><span>Never share your OTP, CVV or card PIN.</span></div>
         </div>
       </footer>
     </main>
