@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "txFCygFgCwUtO8lpuBLhG"
+uri = "file://artifacts/swipecash/public/infinity-digital-connect-logo.svg"
+type = "image"
+title = "Infinity Digital Connect logo"
+description = "Primary Infinity Digital Connect logo lockup for websites, social profiles, and advertising creatives."
+logical_id = "af0279df-5def-42f9-b5e5-d67ff0de9606"
+content_hash = "sha256:5e95737e92784544ab9ec1a514d310c5c124ad94f105dc2e83548d2b237ec662"
+size = 997
+mtime_ms = 1787309654157
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:2947b962-522a-49bf-9c89-22cb91e1892a/af0279df-5def-42f9-b5e5-d67ff0de9606/ce2391f9-60d6-4a72-bd8c-4d0d9ad4fabb"
+storage_version_token = "1787309666967716"
+content_type = "image/svg+xml"

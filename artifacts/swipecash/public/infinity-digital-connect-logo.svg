@@ -1,0 +1,10 @@
+<svg width="760" height="180" viewBox="0 0 760 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="10" width="160" height="160" rx="38" fill="#F4C454"/>
+  <rect x="19" y="19" width="142" height="142" rx="30" stroke="#073D4E" stroke-width="8"/>
+  <path d="M48 90c14-29 38-29 52 0s38 29 52 0" stroke="#073D4E" stroke-width="16" stroke-linecap="round"/>
+  <path d="M48 90c14 29 38 29 52 0s38-29 52 0" stroke="#079C93" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="48" cy="90" r="8" fill="#EF735B"/>
+  <text x="205" y="86" fill="#073D4E" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" letter-spacing="-2">Infinity</text>
+  <text x="390" y="86" fill="#079C93" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" letter-spacing="-2">Digital</text>
+  <text x="205" y="122" fill="#607477" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4">CONNECT · CLEAR CHOICES</text>
+</svg>

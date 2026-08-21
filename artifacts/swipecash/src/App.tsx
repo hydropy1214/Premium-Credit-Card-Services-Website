@@ -30,6 +30,12 @@ import {
 
 type Icon = ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
 
+const CONTACT_PHONE = '+18633283969';
+const CONTACT_PHONE_DISPLAY = '+1 (863) 328-3969';
+const WHATSAPP_NUMBER = '14753459768';
+const WHATSAPP_DISPLAY = '+1 (475) 345-9768';
+const CONTACT_EMAIL = 'infinitydigitalconnect@gmail.com';
+
 const services: { title: string; description: string; icon: Icon; tag: string; color: string }[] = [
   { title: 'Credit card to bank transfer', description: 'Move from available card limit to your bank account with a clear quote first — just 1.45%.', icon: CreditCard, tag: 'Just 1.45%', color: 'sun' },
   { title: 'Personal loan', description: 'Explore practical personal-loan options with guidance from application to approval.', icon: Banknote, tag: 'Flexible options', color: 'teal' },
@@ -221,7 +227,7 @@ function App() {
             <a href="#faq" className="nav-link" data-testid="link-nav-faq">FAQ</a>
           </nav>
           <div className="hidden items-center gap-3 md:flex">
-            <a href="#quote" className="hidden items-center gap-2 text-xs font-bold text-primary lg:flex" data-testid="link-call-header"><Phone size={15} className="text-[#079c93]" /> Talk to an expert</a>
+            <a href={`tel:${CONTACT_PHONE}`} className="hidden items-center gap-2 text-xs font-bold text-primary lg:flex" data-testid="link-call-header"><Phone size={15} className="text-[#079c93]" /> {CONTACT_PHONE_DISPLAY}</a>
             <PrimaryButton href="#quote" testId="link-header-quote">Get a quote</PrimaryButton>
           </div>
           <button type="button" onClick={() => setMobileOpen(!mobileOpen)} className="grid h-11 w-11 place-items-center rounded-xl border border-[#ccd8d4] text-primary md:hidden" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} data-testid="button-mobile-menu">
@@ -250,7 +256,7 @@ function App() {
             <p className="mt-7 max-w-[560px] text-[17px] leading-7 text-[#bad2d0] sm:text-[19px]">Credit card to bank transfer at <strong className="text-[#f4c454]">just 1.45%</strong>, plus human guidance for personal, home, business, mortgage, car and education loans.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <PrimaryButton href="#quote" testId="link-hero-quote">See your options</PrimaryButton>
-              <a href="#quote" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#4e7d86] px-5 text-[13px] font-bold text-[#f8f1df] transition hover:border-[#f4c454] hover:text-[#f4c454]" data-testid="link-hero-whatsapp"><MessageCircle size={17} /> Talk to an expert</a>
+              <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Infinity%20Digital%20Connect%2C%20I%20would%20like%20a%20quote.`} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#4e7d86] px-5 text-[13px] font-bold text-[#f8f1df] transition hover:border-[#f4c454] hover:text-[#f4c454]" data-testid="link-hero-whatsapp"><MessageCircle size={17} /> WhatsApp a specialist</a>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[11px] font-semibold text-[#b7d5d2]">
               <span className="flex items-center gap-2"><BadgeCheck size={15} className="text-[#55c5ad]" /> Clear fees upfront</span>
@@ -374,7 +380,7 @@ function App() {
 
       <section id="faq" className="scroll-mt-20 bg-background py-20 sm:py-28">
         <div className="section-shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
-          <div className="reveal"><p className="eyebrow">The small print, made human</p><h2 className="mt-4 max-w-[420px] text-[clamp(2.5rem,5vw,4.3rem)] font-extrabold leading-[.96] tracking-[-.065em] text-primary">Good questions<br /><span className="text-[#079c93]">deserve real answers.</span></h2><p className="mt-6 max-w-[340px] text-sm leading-6 text-muted-foreground">Still unsure? That is exactly what our support team is for.</p><a href="#quote" className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-primary" data-testid="link-faq-call"><Phone size={16} className="text-[#079c93]" /> Talk to a specialist</a></div>
+          <div className="reveal"><p className="eyebrow">The small print, made human</p><h2 className="mt-4 max-w-[420px] text-[clamp(2.5rem,5vw,4.3rem)] font-extrabold leading-[.96] tracking-[-.065em] text-primary">Good questions<br /><span className="text-[#079c93]">deserve real answers.</span></h2><p className="mt-6 max-w-[340px] text-sm leading-6 text-muted-foreground">Still unsure? That is exactly what our support team is for.</p><a href={`tel:${CONTACT_PHONE}`} className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-primary" data-testid="link-faq-call"><Phone size={16} className="text-[#079c93]" /> Talk to a specialist</a></div>
           <div className="reveal reveal-delay-1 divide-y divide-[#d5dfda] border-y border-[#d5dfda]">
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
@@ -404,11 +410,12 @@ function App() {
           <div className="grid gap-10 border-b border-[#d5dfda] pb-12 md:grid-cols-[1.2fr_.8fr_.8fr]">
             <div><BrandMark /><p className="mt-5 max-w-[300px] text-sm leading-6 text-muted-foreground">Infinity Digital Connect — credit card transfer and loan guidance with clear choices.</p></div>
             <div><p className="footer-label">Explore</p><div className="mt-4 grid gap-3 text-sm font-semibold text-primary"><a href="#services" data-testid="link-footer-services">Services</a><a href="#how-it-works" data-testid="link-footer-process">How it works</a><a href="#trust" data-testid="link-footer-trust">Why Infinity</a><a href="#faq" data-testid="link-footer-faq">FAQ</a></div></div>
-            <div><p className="footer-label">Reach us</p><div className="mt-4 grid gap-3 text-sm font-semibold text-primary"><a href="#quote" className="flex items-center gap-2" data-testid="link-footer-phone"><Phone size={15} className="text-[#079c93]" /> Request a callback</a><a href="#quote" className="flex items-center gap-2" data-testid="link-footer-whatsapp"><MessageCircle size={15} className="text-[#079c93]" /> Start a quote</a><span className="flex items-center gap-2 text-muted-foreground"><Clock3 size={15} /> Mon–Sat · 9am–8pm</span></div></div>
+            <div><p className="footer-label">Reach us</p><div className="mt-4 grid gap-3 text-sm font-semibold text-primary"><a href={`tel:${CONTACT_PHONE}`} className="flex items-center gap-2" data-testid="link-footer-phone"><Phone size={15} className="text-[#079c93]" /> {CONTACT_PHONE_DISPLAY}</a><a href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Infinity%20Digital%20Connect%2C%20I%20would%20like%20a%20quote.`} target="_blank" rel="noreferrer" className="flex items-center gap-2" data-testid="link-footer-whatsapp"><MessageCircle size={15} className="text-[#079c93]" /> WhatsApp · {WHATSAPP_DISPLAY}</a><a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-2 break-all" data-testid="link-footer-email"><span className="text-[#079c93]">@</span> {CONTACT_EMAIL}</a><span className="flex items-center gap-2 text-muted-foreground"><Clock3 size={15} /> Mon–Sat · 9am–8pm</span></div></div>
           </div>
           <div className="flex flex-col justify-between gap-4 pt-7 text-[11px] text-muted-foreground sm:flex-row"><span>© 2026 Infinity Digital Connect. Built for clearer conversations.</span><span>Never share your OTP, CVV or card PIN.</span></div>
         </div>
-      </footer>
+       </footer>
+       <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Infinity%20Digital%20Connect%2C%20I%20would%20like%20a%20quote.`} target="_blank" rel="noreferrer" aria-label="Chat with Infinity Digital Connect on WhatsApp" className="fixed bottom-5 right-5 z-50 flex min-h-14 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-extrabold text-[#062f24] shadow-[0_12px_30px_rgba(0,0,0,.22)] transition hover:-translate-y-1 hover:bg-[#42e57b] sm:bottom-7 sm:right-7" data-testid="button-floating-whatsapp"><MessageCircle size={22} strokeWidth={2.5} /><span className="hidden sm:inline">WhatsApp us</span></a>
     </main>
   );
 }
